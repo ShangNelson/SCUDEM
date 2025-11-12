@@ -10,7 +10,7 @@ M_earth = 5.972e24                                                  # Mass of Ea
 R_earth = 6371000.0                                                 # Radius of Earth, m
 r0 = R_earth+120000                                                 # Initial radius (m)
 v0 = 0                                                              # Initial radial velocity (m/s)
-w0 = 0.00072                                                        # Initial angular velocity (rad/s)
+w0 = 0.0012                                                         # Initial angular velocity (rad/s)
 m0 = 1.3866e-8                                                      # Initial mass, kg
 t0 = 289.0                                                          # Initial temperature, K
 t_span = (0.0, 20000.0)                                             # Time spane, seconds
@@ -24,7 +24,7 @@ obj_density = 3310.16                                               # Material d
 C_d = 1.29                                                          # Coefficient of drag
 k_B = 1.380649e-23                                                  # Boltzmann Constant, J/K
 m_min = 1e-20                                                       # Minimum mass to consider, Kg
-max_fragments = 8                                                   # Maximum number of fragments ( optimize time )
+max_fragments = 25                                                   # Maximum number of fragments ( optimize time )
 fragment_mass = 0.8*m0/max_fragments                                # Mass of each fragment, Kg
 fragmentation = True
 P_0 = 101325                                                        # Pressure at ocean level, Pa
@@ -58,7 +58,7 @@ sput_params = {
 c = np.array([1067.40638, 1070.817968, 1219.737389, 1295.508051, 1301.975656, 1326])
 percent_loss = np.array([0, 1-0.01001, 1-0.3670340104, 1-0.5431275234, 1-0.08742883091, 1-0.07280104111])
 temp_crits = np.array([289, 1548, 1649, 1983, 2303, 2844, 3072])
-enthalpy_of_fusion = np.array([0, 580841, 437082, 599161, 1108266, 891583])  
+enthalpy_of_fusion = np.array([1, 580841, 437082, 599161, 1108266, 891583])  
 total_percents = np.array([0.01001, 0.36336, 0.34034, 0.02503, 0.01902, 0.24224])
 
 def air_mass_density(n_i, m_atom):
@@ -677,13 +677,20 @@ plt.ylabel("Temperatue (K)")
 plt.title("Temperatue vs Time")
 plt.grid(True)
 
+plt.figure(figsize=(8,4))
+plt.plot(sol.t, m)
+plt.xlabel("Time (s)")
+plt.ylabel("Mass (kg))")
+plt.title("Mass vs Time")
+plt.grid(True)
+
 fig = plt.figure(figsize=(6,6))
 ax = fig.add_subplot(111, projection='polar')
 
 ax.plot(theta, altitude, linewidth=1.5)
 
 
-ax.set_title("Trajectory in Polar Coordinates (r vs. θ)")
+ax.set_title("Altitude (m) vs. Angle")
 ax.set_rlabel_position(90)
 
 # ---------------------------
